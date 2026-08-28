@@ -103,12 +103,29 @@
             <img src="photo.jpeg" alt="صورة زفاف أحمد ومريم">
         </div>
 <!-- مشغل الموسيقى -->
-<div style="margin: 20px 0;">
-    <audio controls autoplay loop style="width: 100%; max-width: 300px;">
-        <source src="music.mp3" type="audio/mpeg">
-        متصفحك لا يدعم تشغيل الصوت.
-    </audio>
-</div>
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('bgMusic');
+    
+    // محاولة التشغيل التلقائي فوراً
+    const playPromise = audio.play();
+    
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // إذا منع المتصفح التشغيل التلقائي، يتم التشغيل عند أول لمسة/ضغطة للمستخدم
+        const startAudio = () => {
+          audio.play();
+          document.removeEventListener('click', startAudio);
+          document.removeEventListener('touchstart', startAudio);
+        };
+        document.addEventListener('click', startAudio);
+        document.addEventListener('touchstart', startAudio);
+      });
+    }
+  });
+</script>
         <div class="bismillah">بِسمِ اللَّهِ الرَّحمٰنِ الرَّحيمِ</div>
         <h2 style="color: #d4af37; margin: 10px 0; font-size: 20px;">ليلة عمرنا 💍❤️</h2>
         <p style="color: #666; font-size: 15px; line-height: 1.6;">بوجودكم ومشاركتنا أجمل وأسعد لحظات عمرنا يكتمل فرحنا، يسعدنا حضوركم حفل زفافنا المبارك.</p>
